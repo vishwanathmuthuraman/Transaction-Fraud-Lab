@@ -36,3 +36,7 @@ reports/*
 reports/initial-implementation/*
 !reports/initial-implementation/verification.json
 !reports/initial-implementation/demo-*.json
+
+# Coverage output.
+.coverage
+htmlcov/
