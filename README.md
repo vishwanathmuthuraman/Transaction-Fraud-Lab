@@ -8,6 +8,9 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)](pyproject.toml)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-68b89b?style=flat-square)](LICENSE)
 [![Documentation integrity](https://github.com/vishwanathmuthuraman/Transaction-Fraud-Lab/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/vishwanathmuthuraman/Transaction-Fraud-Lab/actions/workflows/docs.yml)
+[![Branch coverage: at least 85%, enforced in CI](https://img.shields.io/badge/branch_coverage-%E2%89%A585%25_enforced-2ea44f?style=flat-square)](https://github.com/vishwanathmuthuraman/Transaction-Fraud-Lab/actions/workflows/implementation.yml)
+[![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-4c6ef5?style=flat-square)](CITATION.cff)
+[![ORCID 0009-0001-1155-8929](https://img.shields.io/badge/ORCID-0009--0001--1155--8929-A6CE39?style=flat-square&logo=orcid&logoColor=white)](https://orcid.org/0009-0001-1155-8929)
 
 [Quick start](#run-the-initial-implementation) · [Implemented scope](docs/IMPLEMENTATION.md) · [Architecture](docs/02-architecture.md) · [Evaluation](docs/04-evaluation.md) · [Contribute](CONTRIBUTING.md)
 
@@ -21,7 +24,7 @@ A payment may look unusual and still be legitimate. This project asks whether a 
 | --- | --- |
 | Design | Requirements, architecture, public milestones and evaluation protocol |
 | Examples | Original synthetic cases and expected behavior specifications |
-| Validation | 51 executed component/CLI tests plus separate documentation integrity checks |
+| Validation | 54 executed component/CLI tests plus separate documentation integrity checks |
 | Implementation | Payment features, label eligibility, bounded queue, seeded generator and chronological audit; trained model and benchmark pending |
 | Distribution | Curated public research; Apache-2.0 for original repository material |
 
@@ -41,7 +44,7 @@ The CLI prints JSON. `validate` checks the same input contract; invalid or unsup
 
 **Initial verification:** 36 behavioral/CLI tests, Ruff checks, and an installed wheel executed outside the checkout. The [original verification record](reports/initial-implementation/verification.json) and [captured demo output](reports/initial-implementation/demo-1.json) retain that historical evidence.
 
-**Current component checks:** 51 tests pass, including eight regressions for chronological membership, organization scope and label timing. The [seeded generator](src/transaction_fraud_lab/synthetic.py) returns payment, label and pattern-audit tables separately. Its Python functions support chronological splits and a validated availability audit; there is no generator CLI yet. See [implemented behavior and limits](docs/IMPLEMENTATION.md). No trained model or empirical fraud benchmark is claimed.
+**Current checks (25 December 2026):** 54 tests and Ruff checks pass. CI repeats them on every change, tests the installed wheel, and fails if branch coverage drops below 85%. The suite includes eight regressions for chronological membership, organization scope and label timing. The [seeded generator](src/transaction_fraud_lab/synthetic.py) returns payment, label and pattern-audit tables separately. Its Python functions support chronological splits and a validated availability audit; there is no generator CLI yet. See [implemented behavior and limits](docs/IMPLEMENTATION.md). No trained model or empirical fraud benchmark is claimed.
 
 ## The research question
 
@@ -90,6 +93,15 @@ See [source rationale](docs/06-sources-and-design-rationale.md) for the primary 
 This edition includes original synthetic examples, contracts, evaluation methods, source rationale and public milestones. Internal task schedules and effort estimates are maintained outside the repository. Initial component source and verification are included; trained algorithm results remain pending. Original code, documentation and synthetic fixtures are licensed under Apache-2.0; see LICENSE and NOTICE. Third-party material retains its own terms.
 
 Maintained by [Vishwanath Muthuraman](https://github.com/vishwanathmuthuraman). [Contribution guidance](CONTRIBUTING.md) explains how to propose a synthetic case or challenge a design assumption.
+
+## Project records
+
+| File | Use |
+|---|---|
+| [CITATION.cff](CITATION.cff) | How to cite this software. |
+| [CHANGELOG.md](CHANGELOG.md) | Dated history of changes. |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability privately. |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Expected conduct in issues and pull requests. |
 
 ## License
 
