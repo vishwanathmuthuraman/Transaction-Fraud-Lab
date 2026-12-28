@@ -50,6 +50,14 @@ Commands run: `uv run --locked ruff format src tests`, `ruff check src tests`, `
 
 Limits: lineage is a descriptive report on synthetic data, not an entity-isolated split; no recipient or device lineage, no cold-entity experiment, no metrics.
 
+### Recipient lineage (step 1, partial) — 28 December 2026
+
+Added `recipient_lineage` in [synthetic](../src/transaction_fraud_lab/synthetic.py). It shares one implementation with `sender_lineage`, keyed by `recipient_id`, so it reports each payee's first partition, first occurrence time and per-partition payment counts after the same membership validation. Labels are never read. Three tests in [test_recipient_lineage](../tests/test_recipient_lineage.py) cover start-inclusive boundaries and counts on hand-built rows, full coverage of generated payments, and rejection of misplaced rows or missing partitions.
+
+Commands run: `uv run --locked ruff check src tests`, `uv run --locked ruff format --check src tests`, `pytest -q`, and the documentation check. Observed: 57 passed (3 new, 54 before), lint, format and documentation checks passed.
+
+Limits: a descriptive report only. There is no device lineage, entity-isolated split, cold-entity experiment or metric.
+
 ## Relationship to the full plan
 
 Contracts/eligibility, the seeded generator, chronological audit and candidate feature/queue milestones have partial evidence. Trained baselines, calibration, entity-isolated splits, evaluation metrics and frozen evaluation remain pending.
