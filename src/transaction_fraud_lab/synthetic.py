@@ -197,6 +197,15 @@ def sender_lineage(partitions, validation_start, test_start):
     Membership is validated against the shared chronological splitter first.
     Lineage uses occurrence time only and never reads labels.
     """
+    return _lineage(partitions, validation_start, test_start, "sender_id")
+
+
+def recipient_lineage(partitions, validation_start, test_start):
+    """Like sender_lineage, keyed by recipient_id (payees first seen after training)."""
+    return _lineage(partitions, validation_start, test_start, "recipient_id")
+
+
+def _lineage(partitions, validation_start, test_start, key):
     if set(partitions) != set(PARTITIONS):
         raise ContractError("exactly train, validation and test partitions are required")
     rows = [row for name in PARTITIONS for row in partitions[name]]
@@ -210,7 +219,7 @@ def sender_lineage(partitions, validation_start, test_start):
     for name in PARTITIONS:
         for row in partitions[name]:
             entry = lineage.setdefault(
-                row["sender_id"],
+                row[key],
                 {
                     "first_partition": name,
                     "first_occurred_at": row["occurred_at"],
