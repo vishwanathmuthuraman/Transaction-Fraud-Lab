@@ -205,7 +205,12 @@ def recipient_lineage(partitions, validation_start, test_start):
     return _lineage(partitions, validation_start, test_start, "recipient_id")
 
 
-def _lineage(partitions, validation_start, test_start, key):
+def device_lineage(partitions, validation_start, test_start):
+    """Like sender_lineage, keyed by device_id; payments without a device are skipped."""
+    return _lineage(partitions, validation_start, test_start, "device_id", skip_missing=True)
+
+
+def _lineage(partitions, validation_start, test_start, key, skip_missing=False):
     if set(partitions) != set(PARTITIONS):
         raise ContractError("exactly train, validation and test partitions are required")
     rows = [row for name in PARTITIONS for row in partitions[name]]
@@ -218,6 +223,8 @@ def _lineage(partitions, validation_start, test_start, key):
     lineage = {}
     for name in PARTITIONS:
         for row in partitions[name]:
+            if skip_missing and row.get(key) is None:
+                continue
             entry = lineage.setdefault(
                 row[key],
                 {

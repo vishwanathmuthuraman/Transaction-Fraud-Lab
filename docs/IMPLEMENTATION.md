@@ -58,6 +58,14 @@ Commands run: `uv run --locked ruff check src tests`, `uv run --locked ruff form
 
 Limits: a descriptive report only. There is no device lineage, entity-isolated split, cold-entity experiment or metric.
 
+### Device lineage (step 1, partial) — 1 January 2027
+
+Added `device_lineage` in [synthetic](../src/transaction_fraud_lab/synthetic.py), sharing the lineage implementation keyed by `device_id`. Payments with no device are skipped, not grouped under one null device. Membership is validated first and labels are never read. Three tests in [test_device_lineage](../tests/test_device_lineage.py) cover counts and boundaries, all-missing devices, and rejection of misplaced rows or missing partitions.
+
+Commands run: `uv run --locked ruff check src tests`, `uv run --locked ruff format --check src tests`, `pytest -q`, and the documentation check. Observed: 60 passed (3 new, 57 before), lint, format and documentation checks passed.
+
+Limits: a descriptive report only. There is no entity-isolated split, cold-entity experiment or metric.
+
 ## Relationship to the full plan
 
 Contracts/eligibility, the seeded generator, chronological audit and candidate feature/queue milestones have partial evidence. Trained baselines, calibration, entity-isolated splits, evaluation metrics and frozen evaluation remain pending.
